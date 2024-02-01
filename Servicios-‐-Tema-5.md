@@ -12,7 +12,22 @@
 
 ### Crea un dominio e instala el servicio de envío de correos postfix.
 
-Configuración PostFix
+#### Creación Dominio
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/7696053f-e777-434f-ba53-f4471c74767d)
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/be18948d-d4be-4c54-94d1-3c22473a4812)
+
+
+Comprobamos la resolución del dominio con la herramienta NSlookup en Windows Server y Linux
+``` console
+nslookup linux.bjlanza.salesianas.org
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/32d94d70-9003-4df5-a7eb-1ca5b358d2ae)
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/6312bff9-5c88-4f63-8352-68586d5af946)
+
+
+#### Configuración PostFix
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/c30dc8b0-dbb1-4687-901d-a6a8590781e9)
 
 Se escoge la opción de sitio de Internet
