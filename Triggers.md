@@ -44,7 +44,7 @@ AFTER INSERT ON prestamos
 FOR EACH ROW
 BEGIN
     UPDATE clientes 
-    SET capital = capital + NEW.monto_prestado
+    SET capital = capital + NEW.saldo
     WHERE idcliente = (
         SELECT idcliente 
         FROM cuentas
