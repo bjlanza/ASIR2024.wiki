@@ -37,6 +37,48 @@ Se escoge la opción de sitio de Internet
 
 
 ### Crea los usuarios mortadelo, filemon, david y diego.
+
+``` console
+sudo adduser mortadelo
+```
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/82ccb52a-0223-4b42-8e5d-003b8a261adb)
+
+``` console
+sudo adduser filemon
+```
+``` console
+sudo adduser david
+```
+``` console
+sudo adduser diego
+```
+
+Si necesitamos cambiar el password de algún usuario
+``` console
+sudo passwd nombre_usuario
+```
+
+
+Listar usuarios
+``` console
+sudo cat /etc/passwd | cut -d: -f1
+```
+
+``` console
+getent passwd {1000..60000}
+```
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/b49d10a9-20f5-4681-8509-cb998ab24c24)
+
+Información de un usuario en particular
+``` console
+getent passwd | grep usuario
+```
+[Solvetic - Como Ver Lista de Usuarios](https://www.solvetic.com/tutoriales/article/8248-como-ver-lista-de-usuarios-linux/)
+
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/ef48e5c5-db7f-47c5-8a25-44daee62a4fe)
+
+
 ### Instala el paquete mailutils.
 ### Envía un correo desde mortadelo a filemon utilizando la herramienta mailutils.
 ### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo
