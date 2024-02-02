@@ -80,6 +80,9 @@ getent passwd | grep usuario
 
 
 ### Instala el paquete mailutils.
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/e0db3ee6-6cd8-4c8d-a84a-d67b9851b2c2)
+
 ### Envía un correo desde mortadelo a filemon utilizando la herramienta mailutils.
 ### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo
 electrónico de david a diego.
