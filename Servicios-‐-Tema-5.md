@@ -5,6 +5,9 @@
 ### Mozilla thunderbird en Windows.
 
 ### Evolution en Linux.
+``` console
+sudo apt install evolution
+```
 
 ### Herramienta Mail (correo) en Windows
 
@@ -84,6 +87,18 @@ getent passwd | grep usuario
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/e0db3ee6-6cd8-4c8d-a84a-d67b9851b2c2)
 
 ### Envía un correo desde mortadelo a filemon utilizando la herramienta mailutils.
-### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo
-electrónico de david a diego.
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/8b6e46aa-1ef3-4a53-b8ec-f6fab8e79eed)
+
+``` console
+su filemon
+```
+
+``` console
+cd /var/mail
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/5b4e0f26-c495-4363-a1a0-2bf5e20ff550)
+
+
+### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a diego.  
 ### Verifica que filemon y david tienen correos electrónicos entrantes en su buzón
