@@ -76,6 +76,7 @@ Información de un usuario en particular
 ``` console
 getent passwd | grep usuario
 ```
+
 [Solvetic - Como Ver Lista de Usuarios](https://www.solvetic.com/tutoriales/article/8248-como-ver-lista-de-usuarios-linux/)
 
 
@@ -124,3 +125,23 @@ Realizar los mismos pasos con la cuenta del usuario **diego**.
 Enviar un correo desde la cuenta de **david** y comprobar el buzón correo de **diego** en `/var/mail`  
 
 ### Verifica que filemon y david tienen correos electrónicos entrantes en su buzón
+
+## Ejercicio 3: Funcionamiento del protocolo SMTP
+
+### Utiliza el cliente telnet como cliente de correo. Para ello desde una máquina de Linux envía
+un correo a una cuenta propia utilizando el servicio instalado en la práctica anterior y verifica
+que se entrega correctamente.  
+
+Utilizamos la herramienta Telnet para conectarnos al servidor local Postfix, que esta escuchando en el puerto 25
+
+``` console
+telnet localhost 25
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/2c49bad5-9b03-4e89-91e5-134375bf18ea)
+
+### Haz lo mismo con Gmail y Outlook y verifica qué es lo que sucede.
+
+
+
+## Ejercicio 4: Configuración del MTA Postfix en Linux (Parte 2).
