@@ -409,6 +409,15 @@ Captura de pantalla al ejecutar `sudo ./mkcert.sh`
 
 Todos los archivos de configuración de Dovecot están presentes en el directorio `/etc/dovecot/`. En este directorio hay varios archivos. Cada archivo se refiere a un conjunto específico de parámetros incluidos por el archivo principal, una vez que se inicia el servicio.  
 
+Nos situamos en el directorio de configuración `/etc/dovecot/conf.d`
+``` console
+cd /etc/dovecot/conf.d
+ls
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/7cbc7d88-c136-47b8-9226-c9fc271a4049)
+
+
 Configurar el servidor Dovecot POP/IMAP en Linux con las siguientes configuraciones.
 
 ### Iniciar y habilitar Dovecot
