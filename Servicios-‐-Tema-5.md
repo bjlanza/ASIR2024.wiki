@@ -617,6 +617,31 @@ Creamos la base de datos para Roundcube
 CREATE DATABASE roundcubedb DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
 ```
 
+Resultado de la sentencia SQL de creación de la base de datos
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/0a29aca6-65bc-4d88-a077-056d5ecf9863)
+
+Podemos consultar las bases de datos con la sentencia: 
+
+``` sql
+SHOW DATABASES;
+```
+Resultado de mostrar las bases de datos
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a8c1a73a-83a7-476a-b117-94706b9cddfe)
+
+Crear un usuario en la base de datos
+
+``` sql
+CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'alumno';
+```
+
+Resultado de la sentencia de creación del usuario
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/6018a6b1-7301-4de0-8aea-5366fb5c5b0d)
+
+``` sql
+GRANT ALL privileges on roundcubedb.* to dbuser@localhost;
+```
+
+
 ### Acceder a Roundcube con el usuario Diego
 
 Accede a Roundcube con el usuario diego y verifica que puede ver los correos entrantes.
