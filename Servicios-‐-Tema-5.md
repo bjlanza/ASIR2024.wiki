@@ -638,8 +638,49 @@ Resultado de la sentencia de creación del usuario
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/6018a6b1-7301-4de0-8aea-5366fb5c5b0d)
 
 ``` sql
-GRANT ALL privileges on roundcubedb.* to dbuser@localhost;
+GRANT ALL PRIVILEGES ON roundcubedb.* TO 'dbuser'@'localhost';
 ```
+
+Resultado de la sentencia de modificar los privilegios 
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a47f4dc1-9517-43b7-a9e0-fe50c530b95b)
+
+Refrescar Privilegios
+
+La sentencia FLUSH PRIVILEGES en MySQL se utiliza para recargar los privilegios del servidor desde las tablas de privilegios. Esto es necesario después de realizar cambios directos en las tablas de privilegios, MySQL vuelve a leer la información de privilegios, asegurando que los cambios sean efectivos inmediatamente sin necesidad de reiniciar el servidor.  
+
+``` sql
+FLUSH PRIVILEGES;
+```
+
+Salimos de la CLI de MariaDB con:
+
+``` sql
+exit
+```
+
+#### Instalación Apache y PHP 8
+
+ℹ️ Siempre antes de instalar algún paquete es recomendable actualizar el gestor de paquetes
+
+``` console
+sudo apt update
+```
+
+Instalamos Apache2 como webserver
+
+``` console
+sudo apt install apache2
+```
+
+Comprobamos la correcta instalación con:
+
+``` console
+apache2 -v
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/52262154-0b72-49ea-b58a-0713fd827424)
+
 
 
 ### Acceder a Roundcube con el usuario Diego
