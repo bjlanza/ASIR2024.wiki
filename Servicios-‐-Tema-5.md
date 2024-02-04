@@ -355,9 +355,8 @@ Esto instalará los componentes principales de Dovecot, junto con los protocolos
 
 Existen otros módulos de Dovecot, como dovecot-sieve (filtrado de correo), dovecot-solr (búsqueda de texto completo), dovecot-antispam (formación de filtros antispam) y dovecot-ldap (directorio de usuarios).  
 
-También se pueden instalar varios módulos de Dovecot como soporte de bases de datos MySQL y PostgreSQL, filtrado de correo, búsqueda de texto completo, formación de filtros de spam y directorio LDAP. Para instalar módulos adicionales ejecute:
+También se pueden instalar varios módulos de Dovecot como soporte de bases de datos MySQL y PostgreSQL, filtrado de correo, búsqueda de texto completo, formación de filtros de spam y directorio LDAP. Para instalar módulos adicionales ejecutar el siguiente comando (⚠️ No necesario para este ejercicio):
 
-⚠️ No necesario para este ejercicio.
 
 ``` console
 sudo apt install dovecot-sieve dovecot-solr dovecot-antispam 
@@ -365,21 +364,67 @@ sudo apt install dovecot-sieve dovecot-solr dovecot-antispam
 
 ### Configuración de Dovecot  
 
-#### Protocolos Dovecot  
+#### Protocolos SSl en Dovecot  
 
 Abrimos el directorio `/usr/share/dovecot` 
 ``` console
 cd /usr/share/dovecot
 ls
 ```
-
+Contenidos del directorio `/usr/share/dovecot` 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/bb5b2f92-1da6-4a44-9737-278e37b58f42)
 
+Editamos el fichero `dovecot-openssl.cnf` con nuestro programa favorito en este caso `gedit`
+
+``` console
+sudo gedit dovecot-openssl.cnf
+```
+
+Cambiamos la línea de `commonName = @commonName@` por nuestro dominio
+
+``` console
+commonName = linux.bjlanza.salesianas.org
+```
+
+Creamos el directorio `/etc/dovecot/ssl` 
+
+``` console
+sudo mkdir /etc/dovecot/ssl
+```
+
+Dentro del directorio `/usr/share/dovecot` ejecutamos el script `mkcert.sh`
+
+``` console
+sudo ./mkcert.sh
+```
+
+Captura de pantalla al ejecutar `sudo ./mkcert.sh`
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/72f1e73f-6bac-4c64-9588-a190bbd4eb88)
 
 
-#### Otros archivos de configuración de Dovecot
+ℹ️ [Dovecot - Manual dovecot_ssl_configuration](https://doc.dovecot.org/configuration_manual/dovecot_ssl_configuration/)
 
-Todos los archivos de configuración de Dovecot están presentes en el directorio` /etc/dovecot/directory`. En este directorio hay varios archivos. Cada archivo se refiere a un conjunto específico de parámetros incluidos por el archivo principal, una vez que se inicia el servicio. El servicio, es decir, `dovecot.conf`, debe modificarse como sigue:
+
+### Configurar Dovecot
+
+Todos los archivos de configuración de Dovecot están presentes en el directorio `/etc/dovecot/`. En este directorio hay varios archivos. Cada archivo se refiere a un conjunto específico de parámetros incluidos por el archivo principal, una vez que se inicia el servicio.  
+
+Configurar el servidor Dovecot POP/IMAP en Linux con las siguientes configuraciones.
+
+### Iniciar y habilitar Dovecot
+
+Una vez que haya terminado de configurar Dovecot, puede iniciar el servicio Dovecot utilizando el siguiente comando: 
+
+``` console
+sudo systemctl start dovecot
+```
+
+Para asegurarse de que Dovecot se inicia automáticamente al arrancar, ejecutar el siguiente comando:  
+
+``` console
+sudo systemctl enable dovecot 
+```
+Esto permitirá que Dovecot se inicie automáticamente cada vez que arranque el sistema.  
 
 
 ### Reiniciar el demonio de Dovecot
