@@ -820,6 +820,79 @@ To activate the new configuration, you need to run:
 
 > `A2ensite` es un script de Debian/Ubuntu que habilita un sitio web especificado (que contiene un bloque **VirtualHost**) dentro de la configuración de **apache2**. Mediante la creación de enlaces simbólicos en `/etc/apache2/sites-enabled`. Este comando simplifica el proceso de activación de sitios web en el servidor, facilitando su gestión sin necesidad de manipular directamente los archivos de configuración.
 
+Reiniciar Apache
+
+``` console
+sudo systemctl reload apache2
+sudo service apache2 restart
+```
+
+#### Instalación Roundcube
+
+[https://roundcube.net/download/](https://roundcube.net/download/)
+
+Descargamos la última version de Roundcube
+
+``` console
+wget https://github.com/roundcube/roundcubemail/releases/download/1.6.6/roundcubemail-1.6.6-complete.tar.gz
+```
+
+Salida del terminal del comando wget
+
+``` console
+alumno@ASIR2:~/Descargas$ wget https://github.com/roundcube/roundcubemail/releases/download/1.6.6/roundcubemail-1.6.6-complete.tar.gz
+--2024-02-04 21:42:03--  https://github.com/roundcube/roundcubemail/releases/download/1.6.6/roundcubemail-1.6.6-complete.tar.gz
+Resolviendo github.com (github.com)... 140.82.121.3
+Conectando con github.com (github.com)[140.82.121.3]:443... conectado.
+Petición HTTP enviada, esperando respuesta... 302 Found
+Ubicación: https://objects.githubusercontent.com/github-production-release-asset-2e65be/4224042/0b881dde-b05c-4ebf-96c7-a05b7d7b825b?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240204T204202Z&X-Amz-Expires=300&X-Amz-Signature=4ffe52207ac997572bbe9c5cd303b2e111e41ed2b377a950ae1c588ae6eacb0d&X-Amz-SignedHeaders=host&actor_id=0&key_id=0&repo_id=4224042&response-content-disposition=attachment%3B%20filename%3Droundcubemail-1.6.6-complete.tar.gz&response-content-type=application%2Foctet-stream [siguiente]
+--2024-02-04 21:42:04--  https://objects.githubusercontent.com/github-production-release-asset-2e65be/4224042/0b881dde-b05c-4ebf-96c7-a05b7d7b825b?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240204T204202Z&X-Amz-Expires=300&X-Amz-Signature=4ffe52207ac997572bbe9c5cd303b2e111e41ed2b377a950ae1c588ae6eacb0d&X-Amz-SignedHeaders=host&actor_id=0&key_id=0&repo_id=4224042&response-content-disposition=attachment%3B%20filename%3Droundcubemail-1.6.6-complete.tar.gz&response-content-type=application%2Foctet-stream
+Resolviendo objects.githubusercontent.com (objects.githubusercontent.com)... 185.199.110.133, 185.199.109.133, 185.199.111.133, ...
+Conectando con objects.githubusercontent.com (objects.githubusercontent.com)[185.199.110.133]:443... conectado.
+Petición HTTP enviada, esperando respuesta... 200 OK
+Longitud: 5895753 (5,6M) [application/octet-stream]
+Guardando como: ‘roundcubemail-1.6.6-complete.tar.gz’
+
+roundcubemail-1.6.6-complete.tar. 100%[============================================================>]   5,62M  --.-KB/s    en 0,1s    
+
+2024-02-04 21:42:05 (42,3 MB/s) - ‘roundcubemail-1.6.6-complete.tar.gz’ guardado [5895753/5895753]
+``` 
+
+Descomprimir y mover la carpeta descomprimida
+
+``` console
+tar xvf roundcubemail-1.6.6-complete.tar.gz
+
+sudo mkdir -p /var/www/
+
+sudo mv roundcubemail-1.6.6 /var/www/roundcube
+```
+
+Entra en el directorio roundcube
+
+``` console
+cd /var/www/roundcube
+```
+
+Establecer el usuario del servidor web (`www-data`) como propietario de los directorios `temp` y `logs` para que el servidor web pueda escribir en estos dos directorios.
+
+``` console
+sudo chown www-data:www-data temp/ logs/ -R
+```
+
+Cargar la Base de datos
+
+``` console
+sudo mysql roundcubedb < /var/www/roundcube/SQL/mysql.initial.sql
+```
+
+#### Inicializar Instalador Web
+
+Ahora se puede acceder a http://webmail.dominio.com/installer/ en el navegador para iniciar el asistente de instalación de Roundcube.  
+
+La primera página comprobará si se cumplen todos los requisitos del servidor. Si faltan algunas dependencias, es necesario instalarlas en el servidor y luego actualizar la página de nuevo. Una vez que todo esté configurado correctamente, basta con hacer clic en "SIGUIENTE" en la parte inferior de la página para continuar con el siguiente paso.  
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/15b204d9-473c-4487-b06f-c2c3e8996e1c)
 
 
 
