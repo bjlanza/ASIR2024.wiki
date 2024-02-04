@@ -221,7 +221,14 @@ sudo gedit main.cf
 ⚠️ **RECUERDA** - Antes de editar un fichero de configuración realiza un **BACKUP**
 
 ``` console
-cp /etc/postfix/main.cf /etc/postfix/main.cf.orig
+cp /etc/postfix/main.cf /etc/postfix/main.cf.bk
+```
+
+⚠️ **RECUERDA** - Modifica como máximo dos parámetros a la vez y comprueba la sintaxis para verificar que todo esta correcto. Esto lo puedes hacer con el siguiente comando.
+
+``` console
+postfix check
+(salida vacía - significa que la sintaxis es correcta)
 ```
 
 Editamos el fichero main.cf para que cumpla con los requisitos especificados.  
@@ -236,21 +243,105 @@ El parámetro smtpd_banner de Postfix establece el texto del banner de bienvenid
 ``` console
 smtpd_banner = $myhostname ESMTP $mail_name
 ```
+
 Lo configuramos según lo especificado
+
 ``` console
 smtpd_banner = linux.bjlanza.salesianas.org ESMTP Postfix (Ubuntu)
 ```
 
-#### MyDomain y MyHostName
+#### MyHostName y MyDomain
 Gestionará el dominio tunombre.net como local
 
-Para que los cambios se realicen, hay que reiniciar PostFix
+``` console
+myhostname = linux.bjlanza.salesianas.org
+mydomain = bjlanza.salesianas.org
+```
+
+#### Reenvío dentro de las Redes permitidas (Mynetworks)
+Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/16 y desde el equipo local  
+
+ℹ️ Recuerda que el rango **X** del tercer octeto de la red 180.180.X.0/16, corresponde a tu número dentro de la lista de clase.
+
+``` console
+mynetworks = 180.180.23.0/24 127.0.0.0/8 [::ffff:127.0.0.0]/124 [::1]/128
+```
+
+El Parámetro mynetworks es la lista de clientes SMTP remotos "de confianza" que tienen más privilegios que los "extraños". En particular, a los clientes SMTP "de confianza" se les permite retransmitir correo a través de Postfix. Ver la descripción del parámetro smtpd_relay_restrictions en el manual [postconf(5)](https://www.postfix.org/postconf.5.html). 
+
+Se puede especificar la lista de direcciones de red "de confianza" a mano o se puede dejar que Postfix lo haga por el usuario (que es el valor por defecto). Ver la descripción del parámetro mynetworks_style para más información.  
+
+Si se especifica la lista mynetworks a mano, Postfix ignora el parámetro mynetworks_style.  
+
+Especificar una lista de direcciones de red o patrones de red/máscara de red, separados por comas y/o espacios en blanco. Las líneas largas pueden continuarse comenzando la siguiente línea con un espacio en blanco.  
+
+La máscara de red especifica el número de bits de la parte de red de una dirección de host. También puede especificar patrones "/archivo/nombre" o "tipo:tabla". Un patrón "/archivo/nombre" se sustituye por su contenido; una tabla de búsqueda "tipo:tabla" se busca cuando una entrada de la tabla coincide con una cadena de búsqueda (el resultado de la búsqueda se ignora).  
+
+#### home_mailbox  
+
+Los buzones de los usuarios se almacenan en formato maildir en el directorio Maildir dentro del home de cada usuario (por ejemplo /home/mortadelo/Maildir).  
+
+Este requisito se realiza con el parámetro `home_mailbox`, siendo el  Nombre de ruta opcional de un archivo de buzón relativo al directorio principal de un usuario local. Especifique una ruta que termine en "/" para la entrega al estilo qmail.  
+
+``` console
+home_mailbox = Maildir/
+```
+
+#### Tamaño máximo directorio de correo 1 GBytes  
+
+``` console
+mailbox_size_limit = 1000000000
+```
+
+#### El tamaño máximo de los mensajes de correo será de 5 MBytes
+
+``` console
+message_size_limit = 1000000000
+```
+
+#### Reiniciar PostFix
+Para que los cambios se realicen, hay que reiniciar PostFix  
+
+``` console
+sudo service postfix restart
+```
+o
+
 ``` console
 sudo /etc/init.d/postfix reload
 ```
+
+o
+
+``` console
+sudo systemctl restart postfix
+```
+
+#### Conexiones SMTP  
+
+Permitirá conexiones SMTP y conexiones SMTPS en el puerto 25 usando STARTTLS (usará un certificado digital autofirmado)  
+
+#### Sincronización de Cuentas de correo  
+
+Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a
+diego.  
+
+#### Verificar directorio Maildir
+
+Verifica que david tienen correos electrónicos entrantes en su buzón en su directorio Maildir, pero que no
+puede visualizarlos a través de evolution.  
+
+
+No pueden visualizar los correos entrantes en “Evolution”, solo pueden en “Maildir”  
+
 
 Más información ℹ️  sobre configurar PostFix
 > * [https://www.postfix.org/postconf.5.html ](https://www.postfix.org/postconf.5.html)
 > * [https://www.postfix.org/STANDARD_CONFIGURATION_README.html](https://www.postfix.org/STANDARD_CONFIGURATION_README.html)
 > * [Tutorial Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-22-04)
 > * [Tutorial Digital Ocean - Configuracion Postfix Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-20-04-es)
+
+
+Ejercicio 5: Instalación y configuración del servidor Dovecot POP/IMAP en Linux.
+
+
