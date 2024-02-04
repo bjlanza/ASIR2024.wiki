@@ -679,7 +679,39 @@ Comprobamos la correcta instalación con:
 apache2 -v
 ```
 
+``` console
+alumno@ASIR2:/etc/apache2/sites-available$ apache2 -v
+Server version: Apache/2.4.55 (Ubuntu)
+Server built:   2023-10-26T13:37:01
+```
+
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/52262154-0b72-49ea-b58a-0713fd827424)
+
+Podemos comprobar el estado del servicio de Apache  
+``` console
+alumno@ASIR2:/etc/apache2/sites-available$ sudo systemctl status apache2
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2024-02-04 20:09:48 CET; 1h 18min ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 11720 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+   Main PID: 11725 (apache2)
+      Tasks: 6 (limit: 4601)
+     Memory: 10.0M
+        CPU: 342ms
+     CGroup: /system.slice/apache2.service
+             ├─11725 /usr/sbin/apache2 -k start
+             ├─11727 /usr/sbin/apache2 -k start
+             ├─11728 /usr/sbin/apache2 -k start
+             ├─11731 /usr/sbin/apache2 -k start
+             ├─11732 /usr/sbin/apache2 -k start
+             └─11733 /usr/sbin/apache2 -k start
+
+feb 04 20:09:48 ASIR2 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+feb 04 20:09:48 ASIR2 apachectl[11724]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using>
+feb 04 20:09:48 ASIR2 systemd[1]: Started apache2.service - The Apache HTTP Server.
+
+```
 
 #### Instalación PHP 8.1
 
@@ -734,15 +766,21 @@ Comprobar los módulos instalados con:
 php --modules
 ```
 
-#### Editar Fichero Configuracion Webmail
+#### Crear Host Virtual para Webmail
+
+En caso de utilizar el servidor web Apache, hay que crear un host virtual para Roundcube.  
 
 ``` console
 cd /etc/apache2/sites-available
 ```
 
+Crear el fichero para el Host Virtual
+
 ``` console
 sudo gedit webmail.conf
 ```
+
+Eliminar el contenido anterior y configurarlo para nuestro webmail.
 
 ``` xml
 <VirtualHost *:80>
@@ -767,30 +805,23 @@ sudo gedit webmail.conf
 </VirtualHost>
 ```
 
-``` console
-alumno@ASIR2:/etc/apache2/sites-available$ sudo systemctl status apache2
-● apache2.service - The Apache HTTP Server
-     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; preset: enabled)
-     Active: active (running) since Sun 2024-02-04 20:09:48 CET; 1h 0min ago
-       Docs: https://httpd.apache.org/docs/2.4/
-    Process: 11720 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
-   Main PID: 11725 (apache2)
-      Tasks: 6 (limit: 4601)
-     Memory: 10.0M
-        CPU: 276ms
-     CGroup: /system.slice/apache2.service
-             ├─11725 /usr/sbin/apache2 -k start
-             ├─11727 /usr/sbin/apache2 -k start
-             ├─11728 /usr/sbin/apache2 -k start
-             ├─11731 /usr/sbin/apache2 -k start
-             ├─11732 /usr/sbin/apache2 -k start
-             └─11733 /usr/sbin/apache2 -k start
+Habilitar el Virtual Host
 
-feb 04 20:09:48 ASIR2 systemd[1]: Starting apache2.service - The Apache HTTP Server...
-feb 04 20:09:48 ASIR2 apachectl[11724]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using>
-feb 04 20:09:48 ASIR2 systemd[1]: Started apache2.service - The Apache HTTP Server.
-lines 1-20/20 (END)
+``` console
+sudo a2ensite webmail.conf
 ```
+
+``` console
+alumno@ASIR2:/etc/apache2/sites-available$ sudo a2ensite webmail.conf
+Enabling site webmail.
+To activate the new configuration, you need to run:
+  systemctl reload apache2
+```
+
+> `A2ensite` es un script de Debian/Ubuntu que habilita un sitio web especificado (que contiene un bloque **VirtualHost**) dentro de la configuración de **apache2**. Mediante la creación de enlaces simbólicos en `/etc/apache2/sites-enabled`. Este comando simplifica el proceso de activación de sitios web en el servidor, facilitando su gestión sin necesidad de manipular directamente los archivos de configuración.
+
+
+
 
 #### ℹ️ [LinuxBabe Tutorial Completo](https://www.linuxbabe.com/mail-server/install-roundcube-webmail-debian-apache-nginx)
 
