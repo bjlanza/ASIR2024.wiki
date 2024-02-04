@@ -894,10 +894,38 @@ La primera página comprobará si se cumplen todos los requisitos del servidor. 
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/15b204d9-473c-4487-b06f-c2c3e8996e1c)
 
+Configuración de los parámetros de la base de datos
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a5293347-ffc3-45ab-9f74-addb467fbaed)
+
+Configuración de los parámetros de IMAP
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/4bf20d36-4657-4348-b88e-a2afd1679a2a)
+
+Configuración de los parámetros de SMTP
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/75e4700b-e7e2-4175-8262-8ef1211acf8d)
+
+
+Al final de la página podremos dar al botón de crear fichero de configuración
+
+Una vez descargado el fichero `config.inc.php` lo movemos a `/var/www/roundcube/config/`
+``` console
+alumno@ASIR2:~/Descargas$ ls
+config.inc.php  roundcubemail-1.6.6-complete.tar.gz
+alumno@ASIR2:~/Descargas$ mv config.inc.php /var/www/roundcube/config/
+```
+
+Último paso del configurador
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/ee9b087b-c8b0-4819-9aba-c9b3a4181f7b)
 
 
 #### ℹ️ [LinuxBabe Tutorial Completo](https://www.linuxbabe.com/mail-server/install-roundcube-webmail-debian-apache-nginx)
 
 ### Acceder a Roundcube con el usuario Diego
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/b3ee7f60-8812-4b20-83f8-aa10d4fbbbff)
+
 
 Accede a Roundcube con el usuario diego y verifica que puede ver los correos entrantes.
