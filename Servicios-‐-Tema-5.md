@@ -706,6 +706,25 @@ sudo apt install php8.1-
 ```
 
 ``` console
+alumno@ASIR2:/etc/apache2/sites-available$ sudo apt install php8.1
+php8.1                 php8.1-gd              php8.1-mbstring        php8.1-psr             php8.1-uopz
+php8.1-amqp            php8.1-gearman         php8.1-mcrypt          php8.1-raphf           php8.1-uploadprogress
+php8.1-apcu            php8.1-gmagick         php8.1-memcache        php8.1-readline        php8.1-uuid
+php8.1-ast             php8.1-gmp             php8.1-memcached       php8.1-redis           php8.1-xdebug
+php8.1-bcmath          php8.1-gnupg           php8.1-mongodb         php8.1-rrd             php8.1-xml
+php8.1-bz2             php8.1-http            php8.1-msgpack         php8.1-smbclient       php8.1-xmlrpc
+php8.1-cgi             php8.1-igbinary        php8.1-mysql           php8.1-snmp            php8.1-xsl
+php8.1-cli             php8.1-imagick         php8.1-oauth           php8.1-soap            php8.1-yac
+php8.1-common          php8.1-imap            php8.1-odbc            php8.1-solr            php8.1-yaml
+php8.1-curl            php8.1-interbase       php8.1-opcache         php8.1-sqlite3         php8.1-zip
+php8.1-dba             php8.1-intl            php8.1-pcov            php8.1-ssh2            php8.1-zmq
+php8.1-dev             php8.1-ldap            php8.1-pgsql           php8.1-stomp           
+php8.1-ds              php8.1-libvirt-php     php8.1-phpdbg          php8.1-sybase          
+php8.1-enchant         php8.1-mailparse       php8.1-ps              php8.1-tideways        
+php8.1-fpm             php8.1-maxminddb       php8.1-pspell          php8.1-tidy 
+```
+
+``` console
 sudo apt install php8.1-{common,phpdbg,imap,xml,opcache,mbstring,curl,zip,bz2,intl,mysql}
 ```
 
@@ -715,6 +734,65 @@ Comprobar los módulos instalados con:
 php --modules
 ```
 
+#### Editar Fichero Configuracion Webmail
+
+``` console
+cd /etc/apache2/sites-available
+```
+
+``` console
+sudo gedit webmail.conf
+```
+
+``` xml
+<VirtualHost *:80>
+  ServerName webmail.bjlanza.salesianas.org
+  DocumentRoot /var/www/roundcube/
+
+  ErrorLog ${APACHE_LOG_DIR}/roundcube_error.log
+  CustomLog ${APACHE_LOG_DIR}/roundcube_access.log combined
+
+  <Directory />
+    Options FollowSymLinks
+    AllowOverride All
+  </Directory>
+
+  <Directory /var/www/roundcube/>
+    Options FollowSymLinks MultiViews
+    AllowOverride All
+    Order allow,deny
+    allow from all
+  </Directory>
+
+</VirtualHost>
+```
+
+``` console
+alumno@ASIR2:/etc/apache2/sites-available$ sudo systemctl status apache2
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2024-02-04 20:09:48 CET; 1h 0min ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 11720 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+   Main PID: 11725 (apache2)
+      Tasks: 6 (limit: 4601)
+     Memory: 10.0M
+        CPU: 276ms
+     CGroup: /system.slice/apache2.service
+             ├─11725 /usr/sbin/apache2 -k start
+             ├─11727 /usr/sbin/apache2 -k start
+             ├─11728 /usr/sbin/apache2 -k start
+             ├─11731 /usr/sbin/apache2 -k start
+             ├─11732 /usr/sbin/apache2 -k start
+             └─11733 /usr/sbin/apache2 -k start
+
+feb 04 20:09:48 ASIR2 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+feb 04 20:09:48 ASIR2 apachectl[11724]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using>
+feb 04 20:09:48 ASIR2 systemd[1]: Started apache2.service - The Apache HTTP Server.
+lines 1-20/20 (END)
+```
+
+#### ℹ️ [LinuxBabe Tutorial Completo](https://www.linuxbabe.com/mail-server/install-roundcube-webmail-debian-apache-nginx)
 
 ### Acceder a Roundcube con el usuario Diego
 
