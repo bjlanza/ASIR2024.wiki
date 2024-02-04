@@ -535,6 +535,88 @@ sudo service dovecot status
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/8cfa74fb-b067-4ce4-93b5-3313e8552106)
 
-Más información ℹ️  sobre configurar Dovecot
+### Configura tu servidor DNS para que resuelva imap.tunombre.net.
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/e594d939-880c-4f1e-a2e0-51ad3dc6d18d)
+
+
+### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a
+diego.
+
+### Verifica que david tienen correos electrónicos entrantes en su buzón en su directorio Maildir, y que también
+puede visualizarlos a través de Evolution.
+
+### Más información ℹ️  sobre configurar Dovecot
 > * [https://ubuntu.com/server/docs/mail-dovecot](https://ubuntu.com/server/docs/mail-dovecot)
 > * [https://tecadmin.net/install-dovecot-ubuntu-20-04/](https://tecadmin.net/install-dovecot-ubuntu-20-04/)
+
+## Ejercicio 6: Cliente webmail Roundcube en Linux.
+
+### Configuracion DNS Webmail
+En el servidor Windows 2022, configuramos una dirección dns para el webmail.
+ 
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/d7162677-1ea8-4dfe-a1b3-5bfbd0fab953)
+
+Comprobamos que desde el linux resuelve correctamente dicha dirección con la herramienta NSlookup
+
+``` console
+sudo nslookup webmail.bjlanza.salesianas.org
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/6e431522-5906-44e3-b55c-3c08cb2b1af0)
+
+⚠️ RECUERDA la IP que tiene que aparecer en tu ejemplo es la del Rango `180.180.X.Y`. Donde X es tú número de alumno en la lista alfabética.
+
+### Instalación Webmail Roundcube
+Instala y configura el cliente webmail Roundcube en Linux para qué permita a los usuarios
+enviar correo usando el servidor Postfix configurado en el ejercicio 4; y acceder a sus buzones
+usando el servidor Dovecot IMAP configurado en el ejercicio 5.
+
+#### Instalación del SGBD MariaDB
+
+``` console
+sudo apt update
+sudo apt install mariadb-server
+```
+
+ℹ️ MariaDB es la versión opensource de MySQL
+
+Para comprobar la correcta instalación de MariaDB podemos realizar el comando:  
+
+``` console
+sudo mariadb --version
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/0337ab62-5905-4e53-807f-6b9dba739ffa)
+
+Si se acaba de instalar MariaDB, se debe ejecutar este comando para establecer una contraseña para el usuario root y securizar la instalación.
+
+``` console
+sudo mysql_secure_installation
+```
+Además de solicitar una nueva contraseña de root, esta utilidad permite eliminar el usuario anónimo (creado por defecto, para pruebas), deshabilitar el acceso remoto del usuario root (root sólo puede conectarse desde 'localhost'), eliminar la base de datos de prueba y los privilegios mediante la recarga de la tabla de privilegios. Todo ello con sólo pulsar la tecla Intro un par de veces 🙂 ¡No está mal!
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/aa186d80-4730-46d7-b18d-b4e264be6880)
+
+
+#### Creación de la DB para Roundcube
+
+Conectamos con el SGBD de MariaDB
+
+``` console
+mysql -u root -p
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/fd1af0eb-609d-45d7-a497-8c984698e352)
+
+💻 RECUERDA ahora estamos dentro de la línea de comandos CLI de MariaDB
+
+Creamos la base de datos para Roundcube
+
+``` sql
+CREATE DATABASE roundcubedb DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+```
+
+### Acceder a Roundcube con el usuario Diego
+
+Accede a Roundcube con el usuario diego y verifica que puede ver los correos entrantes.
