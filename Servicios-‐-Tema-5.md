@@ -38,6 +38,13 @@ Se escoge la opción de sitio de Internet
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a0929eed-e441-4145-93f9-d98c960f3011)
 
+#### Reiniciar Configuración PostFix
+
+Si necesitamos reiniciar la configuración o el menú no ha aparecido ejecutar el comando:  
+
+``` console
+sudo dpkg-reconfigure postfix
+```
 
 ### Crea los usuarios mortadelo, filemon, david y diego.
 
@@ -84,6 +91,10 @@ getent passwd | grep usuario
 
 
 ### Instala el paquete mailutils.
+
+``` console
+sudo apt install mailutils
+```
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/e0db3ee6-6cd8-4c8d-a84a-d67b9851b2c2)
 
@@ -157,7 +168,7 @@ El comando `RCPT TO` especifica el destinatario. Como argumento, `RCPT TO` inclu
 En caso de varios destinatarios, RCPT TO se utilizará para especificar cada destinatario por separado.  
 
 ``` console
-RCPT TO:<vuestro@correo.com>
+RCPT TO:<vuestro@correo.com> NOTIFY=success,failure
 ```
 
 Con el comando `DATA`, el cliente pide permiso al servidor para transferir los datos del correo. El código de respuesta `354` concede el permiso, y el cliente inicia la entrega del contenido del correo electrónico línea por línea.  
@@ -167,7 +178,6 @@ Esto incluye la fecha, desde la cabecera, el asunto, hasta la cabecera, los adju
 DATA
 ```
 
-
 ``` console
 SUBJECT: Titulo del Correo
 ```
@@ -176,11 +186,71 @@ Escribimos el cuerpo del correo.
 Una última línea que contenga un punto ("` . `") finaliza la transferencia de datos de correo. El servidor responde a la línea final.  
 
 
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/2c49bad5-9b03-4e89-91e5-134375bf18ea)  
 
-![image](https://github.com/bjlanza/ASIR2024/assets/4384524/2c49bad5-9b03-4e89-91e5-134375bf18ea)
+Más Información sobre el comando `EHLO` en: 
+> * [https://mailtrap.io/blog/smtp-commands-and-responses/](https://mailtrap.io/blog/smtp-commands-and-responses/)
+> * [https://learn.microsoft.com/en-us/exchange/mail-flow/test-smtp-telnet?view=exchserver-2019](https://learn.microsoft.com/en-us/exchange/mail-flow/test-smtp-telnet?view=exchserver-2019)
 
 ### Haz lo mismo con Gmail y Outlook y verifica qué es lo que sucede.
 
 
 
 ## Ejercicio 4: Configuración del MTA Postfix en Linux (Parte 2).
+
+### Configura el MTA Postfix instalado en Linux para que sea el servidor de correo de la red virtual. 
+
+Para configurar **Postfix** debemos editar su fichero de configuración al igual que otras aplicaciones en Linux.  
+Para ello debemos ir a su directorio de configuración. Navegamos a dicho directorio con el comando:  
+
+``` console
+cd /etc/postfix
+ls 
+```
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/0980ca03-6e5c-4860-8ee5-8073ff722ca4)
+
+Más información sobre el directorio `/etc/`
+> El directorio /etc/ en Linux alberga archivos de configuración del sistema y de software. Es fundamental para la administración del sistema, ya que contiene scripts de inicio, archivos de configuración de servicios y aplicaciones, y otros archivos esenciales para el funcionamiento del sistema. Los administradores modifican estos archivos para personalizar el comportamiento del sistema y de las aplicaciones.  
+
+El fichero a editar es `main.cf` de Configuración principal. Esta tarea lo podemos realizar con nuestro editor favorito. En este caso usaremos `Gedit` con el comando:
+
+``` console
+sudo gedit main.cf
+```
+
+⚠️ **RECUERDA** - Antes de editar un fichero de configuración realiza un **BACKUP**
+
+``` console
+cp /etc/postfix/main.cf /etc/postfix/main.cf.orig
+```
+
+Editamos el fichero main.cf para que cumpla con los requisitos especificados.  
+
+#### Saludo (Banner)
+
+Saludará a los clientes con el mensaje: "_xubuntu.tunombre.net ESMTP Postfix (Ubuntu)_". (En tu
+nombre pon tu nombre y primer apellido).  
+
+El parámetro smtpd_banner de Postfix establece el texto del banner de bienvenida SMTP de un servidor. El valor por defecto es:
+
+``` console
+smtpd_banner = $myhostname ESMTP $mail_name
+```
+Lo configuramos según lo especificado
+``` console
+smtpd_banner = linux.bjlanza.salesianas.org ESMTP Postfix (Ubuntu)
+```
+
+#### MyDomain y MyHostName
+Gestionará el dominio tunombre.net como local
+
+Para que los cambios se realicen, hay que reiniciar PostFix
+``` console
+sudo /etc/init.d/postfix reload
+```
+
+Más información ℹ️  sobre configurar PostFix
+> * [https://www.postfix.org/postconf.5.html ](https://www.postfix.org/postconf.5.html)
+> * [https://www.postfix.org/STANDARD_CONFIGURATION_README.html](https://www.postfix.org/STANDARD_CONFIGURATION_README.html)
+> * [Tutorial Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-22-04)
+> * [Tutorial Digital Ocean - Configuracion Postfix Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-20-04-es)
