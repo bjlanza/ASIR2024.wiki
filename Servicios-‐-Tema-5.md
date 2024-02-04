@@ -109,13 +109,18 @@ En el apartado "Recepción de correo" en el desplegable "Tipo de Servidor" selec
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a24a65e1-a50e-4d5b-a77e-7eeff70dbc3d)
 
-En el apartado "Envío de correo" seleccionar las siguientes opciones:  
- y "STARTTLS".  
-En el apartado **Configuración** , especificar vuestro servidor y como puerto el "**25**" y tener marcado el checkbox "El servidor requiere autenticación".   
-En el apartado **Seguridad** , Método de Cifrado: _STARTTLS después de conectar_.   
-En el apartado **Autenticar** , dentro del desplegable "Tipo" tener la opción seleccionada "Comprobar tipos soportados". 
+En el apartado "Envío de correo" seleccionar las siguientes opciones:   
+* En el apartado **Configuración**, especificar vuestro servidor y como puerto el "**25**" y tener marcado el checkbox "El servidor requiere autenticación".   
+* En el apartado **Seguridad**, Método de Cifrado: _STARTTLS después de conectar_.   
+* En el apartado **Autenticar**, dentro del desplegable "Tipo" tener la opción seleccionada "Comprobar tipos soportados". 
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/dacecb0e-5440-4a5a-9d1f-68a6faee7569)
 
+Resumen de la configuración de la cuenta.  
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/edc5393a-3806-4755-abbb-f1a1c4082abc)
+
+Realizar los mismos pasos con la cuenta del usuario **diego**.
+
+Enviar un correo desde la cuenta de **david** y comprobar el buzón correo de **diego** en `/var/mail`  
 
 ### Verifica que filemon y david tienen correos electrónicos entrantes en su buzón
