@@ -415,10 +415,84 @@ cd /etc/dovecot/conf.d
 ls
 ```
 
+⚠️ RECUERDA antes de modificar un archivo de configuración realiza un BACKUP por ejemplo
+
+`sudo cp /etc/dovecot/dovecot.conf /etc/dovecot/dovecot.conf.bak `
+
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/7cbc7d88-c136-47b8-9226-c9fc271a4049)
 
-
 Configurar el servidor Dovecot POP/IMAP en Linux con las siguientes configuraciones.
+
+#### Acceso al buzón por usuarios de la red virtual
+Permitirá a los usuarios de la red virtual acceder a sus buzones de correo. Para ello hay que
+configurar el parámetro mail_location en el fichero `/etc/dovecot/conf.d/10-mail.conf` para que recoja
+los correos de la ruta maildir del home de cada usuario (tal y como se configuró el servidor smtp).  
+
+Modificamos el archivo `10-mail.conf` con nuestro editor favorito
+``` console
+sudo gedit 10-mail.conf
+```
+
+Comentamos con un # la línea 30 del parámetro `mail_location`
+
+``` console
+# mail_location = mbox:~/mail:INBOX=/var/mail/%u
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/ef064806-8329-42e1-9f90-070c79fc4138)
+
+Descomentar la línea 24 del parámetro `mail_location`
+
+``` console
+mail_location = maildir:~/Maildir
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/d7386323-b3f1-450a-859c-44f6979e7e6f)
+
+⚠️ No olvides de salvar el archivo modificado.  
+
+#### Solo se permitirán conexiones seguras.
+
+Para proteger las comunicaciones por correo electrónico, se debe activar el cifrado SSL/TLS. Para ello, es necesario editar el archivo `/etc/dovecot/conf.d/10-ssl.conf`
+
+``` console
+sudo gedit 10-ssl.conf
+```
+
+Comprobar que existen los siguientes archivos:  
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/0814aee9-85be-41c3-b810-65e3edd7ccb3)
+
+``` console
+ssl_cert = </etc/dovecot/private/dovecot.pem
+ssl_key = </etc/dovecot/private/dovecot.key
+```
+
+Verificamos el contenido de cada uno de los archivos
+
+``` console
+sudo cat /etc/dovecot/private/dovecot.pem
+sudo cat /etc/dovecot/private/dovecot.key
+```
+
+Contenido del certificado `/etc/dovecot/private/dovecot.pem`
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/df47acf0-2fb4-420c-a735-3447ec6f8296)
+
+#### Los métodos de autenticación permitidos serán PLAIN y LOGIN
+
+Modificamos el fichero `10-auth.conf`
+
+``` console
+sudo gedit 10-auth.conf
+```
+
+Modificamos la línea 10, descomentandola y modificando el yes por un no
+``` console
+disable_plaintext_auth = no
+```
+
+Resultado de la edición del fichero `10-auth.conf`. Podemos dejar la línea anterior comentada o borrarla.
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/e3fe11da-8784-4cec-8dc5-8d1b87c622f1)
+
 
 ### Iniciar y habilitar Dovecot
 
@@ -444,6 +518,22 @@ Una vez que haya configurado Dovecot, reinicie su demonio para probar su configu
 sudo service dovecot restart
 ```
 
+### Comprobar el estado de PostFix y Dovecot
+
+Tras asegurarnos de haber reiniciado los servicios de PostFix y DoveCot.  
+Comprobamos su estado.
+
+``` console
+sudo service postfix status
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/130c6475-c2c2-4dba-ae0e-ccea170ea813)
+
+``` console
+sudo service dovecot status
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/8cfa74fb-b067-4ce4-93b5-3313e8552106)
 
 Más información ℹ️  sobre configurar Dovecot
 > * [https://ubuntu.com/server/docs/mail-dovecot](https://ubuntu.com/server/docs/mail-dovecot)
