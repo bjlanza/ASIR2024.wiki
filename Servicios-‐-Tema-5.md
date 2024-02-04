@@ -342,6 +342,55 @@ Más información ℹ️  sobre configurar PostFix
 > * [Tutorial Digital Ocean - Configuracion Postfix Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-20-04-es)
 
 
-Ejercicio 5: Instalación y configuración del servidor Dovecot POP/IMAP en Linux.
+## Ejercicio 5: Instalación y configuración del servidor Dovecot POP/IMAP en Linux.
+
+### Instalación de Dovecot
+
+[Dovecot Página oficial](https://www.dovecot.org/)  
+
+``` console
+sudo apt update && sudo apt install dovecot-core dovecot-pop3d dovecot-imapd
+```
+Esto instalará los componentes principales de Dovecot, junto con los protocolos IMAP y POP3. El paquete dovecot-core proporciona el núcleo del servidor Dovecot, mientras que los paquetes dovecot-imapd y dovecot-pop3d proporcionan soporte para los protocolos IMAP y POP3, respectivamente.  
+
+Existen otros módulos de Dovecot, como dovecot-sieve (filtrado de correo), dovecot-solr (búsqueda de texto completo), dovecot-antispam (formación de filtros antispam) y dovecot-ldap (directorio de usuarios).  
+
+También se pueden instalar varios módulos de Dovecot como soporte de bases de datos MySQL y PostgreSQL, filtrado de correo, búsqueda de texto completo, formación de filtros de spam y directorio LDAP. Para instalar módulos adicionales ejecute:
+
+⚠️ No necesario para este ejercicio.
+
+``` console
+sudo apt install dovecot-sieve dovecot-solr dovecot-antispam 
+```
+
+### Configuración de Dovecot  
+
+#### Protocolos Dovecot  
+
+Abrimos el directorio `/usr/share/dovecot` 
+``` console
+cd /usr/share/dovecot
+ls
+```
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/bb5b2f92-1da6-4a44-9737-278e37b58f42)
 
 
+
+#### Otros archivos de configuración de Dovecot
+
+Todos los archivos de configuración de Dovecot están presentes en el directorio` /etc/dovecot/directory`. En este directorio hay varios archivos. Cada archivo se refiere a un conjunto específico de parámetros incluidos por el archivo principal, una vez que se inicia el servicio. El servicio, es decir, `dovecot.conf`, debe modificarse como sigue:
+
+
+### Reiniciar el demonio de Dovecot
+
+Una vez que haya configurado Dovecot, reinicie su demonio para probar su configuración utilizando el siguiente comando:
+
+``` console
+sudo service dovecot restart
+```
+
+
+Más información ℹ️  sobre configurar Dovecot
+> * [https://ubuntu.com/server/docs/mail-dovecot](https://ubuntu.com/server/docs/mail-dovecot)
+> * [https://tecadmin.net/install-dovecot-ubuntu-20-04/](https://tecadmin.net/install-dovecot-ubuntu-20-04/)
