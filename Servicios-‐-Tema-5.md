@@ -659,7 +659,7 @@ Salimos de la CLI de MariaDB con:
 exit
 ```
 
-#### Instalación Apache y PHP 8
+#### Instalación Apache
 
 ℹ️ Siempre antes de instalar algún paquete es recomendable actualizar el gestor de paquetes
 
@@ -681,6 +681,39 @@ apache2 -v
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/52262154-0b72-49ea-b58a-0713fd827424)
 
+#### Instalación PHP 8.1
+
+``` console
+sudo apt install php 
+```
+
+``` console
+php -v
+```
+
+Instalación de extensiones de PHP
+
+``` console
+sudo apt install php8.1-gd php8.1-common php8.1-phpdbg php-imagick php8.1-imap php8.1-xml php8.1-opcache php8.1-mbstring php8.1-curl php8.1-zip php8.1-bz2 php8.1-intl php-mysql -y 
+```
+
+Otro ejemplo sería juntando paquetes de la serie 8.1
+
+Podemos ver las extensiones al pulsar la tecla Tabulador al tener escrito casi todo el comando
+
+``` console
+sudo apt install php8.1-
+```
+
+``` console
+sudo apt install php8.1-{common,phpdbg,imap,xml,opcache,mbstring,curl,zip,bz2,intl,mysql}
+```
+
+Comprobar los módulos instalados con:
+
+``` console
+php --modules
+```
 
 
 ### Acceder a Roundcube con el usuario Diego
