@@ -137,6 +137,45 @@ Utilizamos la herramienta Telnet para conectarnos al servidor local Postfix, que
 ``` console
 telnet localhost 25
 ```
+Una vez conectados realizamos los siguientes comandos dentro de Telnet
+
+El comando `HELO` inicia la conversación de la sesión SMTP. El cliente saluda al servidor y se presenta. Por regla general, `HELO` se atribuye con un argumento que especifica el nombre de dominio o la dirección IP del cliente SMTP.  
+
+`EHLO` es una alternativa a `HELO` para los servidores que soportan las extensiones del servicio SMTP (ESMTP). Si el servidor no admite ESMTP, responderá con un error.  
+
+En cualquier caso, `HELO` o `EHLO` es un comando **OBLIGATORIO** para que el cliente SMTP inicie una transferencia de correo.  
+
+``` console
+EHLO
+```
+
+``` console
+MAIL FROM:<correofalso@dominio.com>
+```
+
+El comando `RCPT TO` especifica el destinatario. Como argumento, `RCPT TO` incluye un buzón de destino (forward-path).  
+En caso de varios destinatarios, RCPT TO se utilizará para especificar cada destinatario por separado.  
+
+``` console
+RCPT TO:<vuestro@correo.com>
+```
+
+Con el comando `DATA`, el cliente pide permiso al servidor para transferir los datos del correo. El código de respuesta `354` concede el permiso, y el cliente inicia la entrega del contenido del correo electrónico línea por línea.  
+Esto incluye la fecha, desde la cabecera, el asunto, hasta la cabecera, los adjuntos y el cuerpo del texto.  
+
+``` console
+DATA
+```
+
+
+``` console
+SUBJECT: Titulo del Correo
+```
+
+Escribimos el cuerpo del correo.  
+Una última línea que contenga un punto ("` . `") finaliza la transferencia de datos de correo. El servidor responde a la línea final.  
+
+
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/2c49bad5-9b03-4e89-91e5-134375bf18ea)
 
