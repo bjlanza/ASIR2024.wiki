@@ -100,5 +100,22 @@ cd /var/mail
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/5b4e0f26-c495-4363-a1a0-2bf5e20ff550)
 
 
-### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a diego.  
+### Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a diego. 
+
+Configura la Identidad del usuario David  
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/31c42d6a-4f5d-4bf8-a33d-0ec0c6690ac9)
+
+En el apartado "Recepción de correo" en el desplegable "Tipo de Servidor" seleccionar la opción "Ninguna"  
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/a24a65e1-a50e-4d5b-a77e-7eeff70dbc3d)
+
+En el apartado "Envío de correo" seleccionar las siguientes opciones:  
+ y "STARTTLS".  
+En el apartado **Configuración** , especificar vuestro servidor y como puerto el "**25**" y tener marcado el checkbox "El servidor requiere autenticación".   
+En el apartado **Seguridad** , Método de Cifrado: _STARTTLS después de conectar_.   
+En el apartado **Autenticar** , dentro del desplegable "Tipo" tener la opción seleccionada "Comprobar tipos soportados". 
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/dacecb0e-5440-4a5a-9d1f-68a6faee7569)
+
+
 ### Verifica que filemon y david tienen correos electrónicos entrantes en su buzón
