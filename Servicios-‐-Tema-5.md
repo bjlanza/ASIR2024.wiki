@@ -1,5 +1,14 @@
 # Tema 5
 
+⚠️ IMPORTANTE - Los diferentes protocolos de correo utilizan diferentes puertos para transmitir e intercambiar la información, por lo que debemos de asegurarnos que dichos puertos permiten la comunicación, entre los puertos estan 80,443,587,465,143,993.
+
+Si usaramos como firewall en linux ufw, el siguiente comando estable que 
+
+``` console
+sudo ufw allow 80,443,587,465,143,993/tcp
+```
+
+
 ## Ejercicio 1: Clientes de correo (Mail User Agents - MUAs)
 
 ### Mozilla thunderbird en Windows.
@@ -316,6 +325,21 @@ o
 ``` console
 sudo systemctl restart postfix
 ```
+
+> Los comandos systemctl y service en Linux son herramientas para gestionar servicios (o demonios) en el sistema, pero difieren en varios aspectos debido a las diferencias entre los sistemas de inicio que utilizan, SystemD y System V init respectivamente.  
+
+> **systemctl**
+> `systemctl` es parte de SystemD, el sistema de inicio y gestión de servicios adoptado por muchas distribuciones Linux modernas como Ubuntu (a partir de 15.04), `CentOS` (a partir de la versión 7), `Fedora`, y `Debian` (a partir de la versión 8).  
+> * Ofrece funcionalidades avanzadas para manejar el sistema y los servicios, como habilitar/deshabilitar servicios para que se inicien en el arranque, revisar el estado de los servicios, iniciar/detener/reiniciar servicios, y más.
+> * Permite manejar no solo servicios, sino también unidades SystemD, que incluyen montajes, dispositivos, y sockets, entre otros.  
+> Ejemplo de uso: `systemctl start servicio, systemctl enable servicio, systemctl status servicio.`  
+> service
+>*  El comando service es una herramienta más antigua asociada con System V init, el sistema de inicio utilizado por versiones anteriores de distribuciones Linux.
+> * Proporciona una forma simple de iniciar, detener, reiniciar y ver el estado de los servicios en el sistema. Es más limitado en funcionalidades comparado con systemctl.
+> * En sistemas que utilizan SystemD, el comando service actúa como un wrapper o envoltorio que redirige los comandos al sistema SystemD, por lo que aún se puede utilizar para gestionar servicios de manera compatible hacia atrás.
+> Ejemplo de uso: `service servicio start, service servicio status.`
+> Resumen
+> La principal diferencia entre `systemctl` y `service` radica en el sistema de gestión de servicios que utilizan. systemctl es parte del sistema SystemD, ofreciendo un control más granular y opciones avanzadas para gestionar todos los aspectos del sistema, mientras que service es más antiguo y está diseñado para trabajar con el sistema de inicio System V init. Aunque ambos pueden usarse para controlar servicios en sistemas modernos que usan SystemD, systemctl proporciona una interfaz más coherente y potente acorde a las funcionalidades que SystemD soporta.
 
 #### Conexiones SMTP  
 
