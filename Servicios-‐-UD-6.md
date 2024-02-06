@@ -8,3 +8,5 @@ Instalación y configuración básica del servidor de mensajería instantánea e
 Para ello sigue los siguientes pasos:  
 
 ### Instalar y configurar el servicio ejabberd
+
+[https://www.ejabberd.im/](https://www.ejabberd.im/)
