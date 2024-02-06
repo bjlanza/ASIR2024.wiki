@@ -347,16 +347,21 @@ Permitirá conexiones SMTP y conexiones SMTPS en el puerto 25 usando STARTTLS (u
 
 #### Sincronización de Cuentas de correo  
 
-Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a
-diego.  
+Sincroniza las cuentas de correo de david y diego en evolution y envía un correo electrónico de david a diego.  
 
 #### Verificar directorio Maildir
 
-Verifica que david tienen correos electrónicos entrantes en su buzón en su directorio Maildir, pero que no
-puede visualizarlos a través de evolution.  
-
+Verifica que david tienen correos electrónicos entrantes en su buzón en su directorio Maildir, pero que no puede visualizarlos a través de evolution.  
 
 No pueden visualizar los correos entrantes en “Evolution”, solo pueden en “Maildir”  
+
+
+### Depurar PostFix
+
+[https://www.postfix.org/DEBUG_README.html](https://www.postfix.org/DEBUG_README.html)
+
+
+Deberían estar en `/var/log/mail.log`. Sin embargo, parece que usted (o su proveedor) ha cambiado la configuración de su instalación syslog. Usar el syslogd simple en lugar de rsyslogd es muy posible, pero entonces puede esperar que las cosas funcionen diferente a sus expectativas.
 
 
 Más información ℹ️  sobre configurar PostFix
