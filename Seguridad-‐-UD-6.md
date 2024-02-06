@@ -237,7 +237,7 @@ Cómo probar RADIUS utilizando NTRadPing
 
 ### OpenVPN
 
-#### Instalar OpenVPN
+#### Instalar OpenVPN cliente - (Opcional)
 
 ``` console
 sudo modprobe tun
@@ -253,6 +253,27 @@ chmod +x openvpn-install.sh
 
 ``` console
 sudo ./openvpn-install.sh
+```
+
+Para instalar Access Server, utiliza el repositorio oficial. Inicie sesión en su sistema Linux con privilegios de root, e introduzca estos comandos para añadir el repositorio e instalar el paquete 'openvpn-as'. El paquete cliente se instala automáticamente.
+
+``` console
+sudo apt update && apt -y install ca-certificates wget net-tools gnupg
+```
+
+``` console
+sudo wget https://as-repository.openvpn.net/as-repo-public.asc -qO /etc/apt/trusted.gpg.d/as-repository.asc
+```
+
+``` console
+echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian jammy main">/etc/apt/sources.list.d/openvpn-as-repo.list
+
+echo "deb http://as-repository.openvpn.net/as/debian jammy main" | sudo tee -a /etc/apt/sources.list.d/openvpn-as-repo.list
+
+```
+
+``` console
+sudo apt update && apt -y install openvpn-as
 ```
 
 ### Recursos Radius con OpenVPN
