@@ -145,6 +145,28 @@ quit;
 
 ```
 
+Ahora, para poblar la base de datos con el esquema RADIUS MySQL.
+
+En primer lugar, tendremos que pasar a utilizar el usuario root, de lo contrario, obtenemos acceso denegado al intentar importar, incluso si se usa el comando `sudo`:
+
+``` console
+sudo su -
+```
+
+Ahora hay que importar el esquema RADIUS MySQL:
+
+``` console
+mysql -u root -p radius < /etc/freeradius/3.0/mods-config/sql/main/mysql/schema.sql
+```
+
+Cambiemos de nuevo a un usuario no-root ( estamos usando alumno así que usaremos ese usuario):  
+
+``` console
+sudo su - alumno
+```
+
+Para comprobar las tablas que se acaban de crear en la base de datos radius, basta con ejecutar el siguiente comando e introducir la contraseña de root de MySQL/MariaDB:  
+
 ### Recursos Radius con OpenVPN
 
 * [https://bytexd.com/freeradius-ubuntu/](https://bytexd.com/freeradius-ubuntu/)
