@@ -268,9 +268,9 @@ mydomain = bjlanza.salesianas.org
 ```
 
 #### Reenvío dentro de las Redes permitidas (Mynetworks)
-Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/16 y desde el equipo local  
+Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/24 y desde el equipo local  
 
-ℹ️ Recuerda que el rango **X** del tercer octeto de la red 180.180.X.0/16, corresponde a tu número dentro de la lista de clase.
+ℹ️ Recuerda que el rango **X** del tercer octeto de la red 180.180.X.0/24, corresponde a tu número dentro de la lista de clase.
 
 ``` console
 mynetworks = 180.180.23.0/24 127.0.0.0/8 [::ffff:127.0.0.0]/124 [::1]/128
