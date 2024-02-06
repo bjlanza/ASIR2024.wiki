@@ -5,6 +5,17 @@
 ### Enunciado  
 Realiza un manual incluyendo capturas de pantalla de los pasos a seguir para realizar la instalación y configuración de un servidor Radius con OpenVPN. Comprueba el funcionamiento del servicio conectándote desde una máquina cliente al servidor VPN creado.  
 
+### ¿Qué es el protocolo RADIUS?
+Remote Authentication Dial-In User Service o RADIUS es un protocolo de red que ofrece una gestión centralizada de Autenticación, Autorización y Rendición de Cuentas (AAA - Authentication, Authorization and Accounting ) para los usuarios que se conectan y el servicio de red.  
+
+La autenticación es el proceso de determinar si el cliente (usuario, dispositivo o proceso) es un usuario genuino del sistema. La autorización es el proceso de determinar lo que el cliente está autorizado a hacer en la red. La rendición de cuentas es el proceso de supervisar la actividad del cliente en la red y proporcionar la información necesaria para calcular el coste de los servicios.  
+
+Fue desarrollado originalmente para proporcionar autenticación y autorización para usuarios que acceden a redes mediante líneas telefónicas dial-up, pero su uso se ha expandido a otros tipos de acceso a redes, incluyendo acceso a Internet, redes privadas virtuales (VPN), y redes inalámbricas Wi-Fi.  
+
+RADIUS funciona en un modelo cliente/servidor en el que el cliente RADIUS es generalmente un servidor de acceso a la red, como un servidor VPN, un switch, un router o un punto de acceso inalámbrico, que se conecta al servidor RADIUS para autenticar y autorizar las solicitudes de los usuarios antes de concederles acceso a la red o servicio. El servidor RADIUS contiene o tiene acceso a una base de datos de usuarios con sus credenciales y políticas de acceso.
+
+RADIUS es ampliamente utilizado en empresas, proveedores de servicios de Internet (ISP), y organizaciones para gestionar el acceso a las redes y servicios de forma segura y eficiente. Su capacidad para centralizar la gestión de autenticación y autorización lo hace particularmente útil en entornos con numerosos puntos de acceso y una gran base de usuarios.  
+
 ### Recursos Radius con OpenVPN
 
 * [https://bytexd.com/freeradius-ubuntu/](https://bytexd.com/freeradius-ubuntu/)
