@@ -212,6 +212,28 @@ Reiniciar el servicio FreeRADIUS:
 sudo systemctl restart freeradius.service
 ```
 
+Visualizar logs en caso de error 
+
+``` console
+journalctl -xe
+```
+
+
+#### Instalar y configurar daloRADIUS (FreeRADIUS GUI)
+
+daloRADIUS es un popular panel de gestión web RADIUS, que ofrece gestión de usuarios, informes gráficos, contabilidad, un motor de facturación, se integra con GoogleMaps, y mucho más. Es una de las soluciones más populares si necesitas una GUI FreeRADIUS.  
+
+Guía Instalación del Repositorio Oficial  
+[https://github.com/lirantal/daloradius/wiki/Installing-daloRADIUS](https://github.com/lirantal/daloradius/wiki/Installing-daloRADIUS)
+
+
+
+Cómo probar RADIUS utilizando NTRadPing
+
+* [https://support.secureauth.com/hc/en-us/articles/360019651812-How-To-Test-RADIUS-Using-NTRadPing](https://support.secureauth.com/hc/en-us/articles/360019651812-How-To-Test-RADIUS-Using-NTRadPing)
+* [https://community.microfocus.com/img/oes/w/oes_tips/9928/ntradping-1-5-radius-test-utility](https://community.microfocus.com/img/oes/w/oes_tips/9928/ntradping-1-5-radius-test-utility)
+
+🔽 [Enlace Descarga Directa NTRadPing](https://community.microfocus.com/cfs-file/__key/communityserver-wikis-components-files/00-00-00-01-70/ntradping.zip)
 
 ### Recursos Radius con OpenVPN
 
