@@ -277,7 +277,6 @@ inxi -FxrRdupl
 ```
 
 
-
 ``` console
 sudo apt update && apt -y install openvpn-as
 ```
