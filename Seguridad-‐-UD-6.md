@@ -235,6 +235,26 @@ Cómo probar RADIUS utilizando NTRadPing
 
 🔽 [Enlace Descarga Directa NTRadPing](https://community.microfocus.com/cfs-file/__key/communityserver-wikis-components-files/00-00-00-01-70/ntradping.zip)
 
+### OpenVPN
+
+#### Instalar OpenVPN
+
+``` console
+sudo modprobe tun
+```
+
+Primero, obtener el script y hacerlo ejecutable:  
+
+``` console
+curl -O https://raw.githubusercontent.com/angristan/openvpn-install/master/openvpn-install.sh
+chmod +x openvpn-install.sh
+
+```
+
+``` console
+sudo ./openvpn-install.sh
+```
+
 ### Recursos Radius con OpenVPN
 
 * [https://bytexd.com/freeradius-ubuntu/](https://bytexd.com/freeradius-ubuntu/)
