@@ -81,6 +81,14 @@ Instalar FreeRADIUS junto con dos módulos que FreeRADIUS necesitará:
 * `freeradius-mysql` - módulo MySQL para FreeRADIUS, para que el servidor pueda hacer contabilidad y autenticación usando MySQL.
 * `freeradius-utils` - un módulo que añade características útiles adicionales al servidor FreeRADIUS.
 
+Se puede consultar las versiones de freeradius disponibles en Ubuntu:
+
+``` console
+sudo apt policy freeradius
+```
+
+Instalar los paquetes FreeRadius desde el repositorio oficial de Ubuntu APT con los siguientes comandos:
+
 ``` console
 sudo apt -y install freeradius freeradius-mysql freeradius-utils -y
 ```
@@ -110,6 +118,18 @@ Iniciar y habilitar el servicio FreeRADIUS para que se ejecute en el arranque de
 ``` console
 sudo systemctl enable --now freeradius
 ```
+
+FreeRADIUS utiliza los puertos UDP 1812 para autenticación y 1813 para accounting. Es necesario asegurarse de que esos puertos están permitidos. El método por el cual se permiten también puede depender de la plataforma que se esté empleando.  
+
+#### Permitir FreeRADIUS en el cortafuegos
+
+Si se utiliza UFW, entonces se pueden abrir ejecutando:  
+
+``` console
+sudo ufw allow to any port 1812 proto udp
+sudo ufw allow to any port 1813 proto udp
+```
+
 
 ### Recursos Radius con OpenVPN
 
