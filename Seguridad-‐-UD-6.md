@@ -266,11 +266,17 @@ sudo wget https://as-repository.openvpn.net/as-repo-public.asc -qO /etc/apt/trus
 ```
 
 ``` console
-echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian jammy main">/etc/apt/sources.list.d/openvpn-as-repo.list
-
-echo "deb http://as-repository.openvpn.net/as/debian jammy main" | sudo tee -a /etc/apt/sources.list.d/openvpn-as-repo.list
+echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian jammy main" | sudo tee -a /etc/apt/sources.list.d/openvpn-as-repo.list
 
 ```
+
+Listar repositorios para comprobar que se añadio
+
+``` console
+inxi -FxrRdupl
+```
+
+
 
 ``` console
 sudo apt update && apt -y install openvpn-as
@@ -281,3 +287,5 @@ sudo apt update && apt -y install openvpn-as
 * [https://bytexd.com/freeradius-ubuntu/](https://bytexd.com/freeradius-ubuntu/)
 * [https://computingforgeeks.com/how-to-install-freeradius-and-daloradius-on-ubuntu/](https://computingforgeeks.com/how-to-install-freeradius-and-daloradius-on-ubuntu/)
 * [https://cloudinfrastructureservices.co.uk/radius-server-linux/](https://cloudinfrastructureservices.co.uk/radius-server-linux/)
+
+sudo /usr/local/openvpn_as/bin/ovpn-init --force
