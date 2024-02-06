@@ -77,9 +77,38 @@ sudo mysql_secure_installation
 
 #### Instalación de FreeRADIUS
 
+Instalar FreeRADIUS junto con dos módulos que FreeRADIUS necesitará:
+* `freeradius-mysql` - módulo MySQL para FreeRADIUS, para que el servidor pueda hacer contabilidad y autenticación usando MySQL.
+* `freeradius-utils` - un módulo que añade características útiles adicionales al servidor FreeRADIUS.
+
 ``` console
-sudo apt update && sudo apt install mariadb-server
-sudo mysql_secure_installation
+sudo apt -y install freeradius freeradius-mysql freeradius-utils -y
+```
+
+#### Comprobar el servidor FreeRADIUS
+
+Se espera que FreeRADIUS funcione bien con la configuración por defecto.  
+
+Para comprobar rápidamente que FreeRADIUS funciona correctamente, lo ejecutaremos en modo debug.  
+
+Detener el servidor FreeRADIUS, ya que se inició automáticamente después de instalarlo.  
+
+``` console
+sudo systemctl stop freeradius
+```
+
+Arrancar FreeARDIUS en modo debug (recordar usar sudo):
+
+``` console
+sudo freeradius -X
+```
+
+Detener el modo de debug pulsando Ctrl+C.
+
+Iniciar y habilitar el servicio FreeRADIUS para que se ejecute en el arranque del sistema:
+
+``` console
+sudo systemctl enable --now freeradius
 ```
 
 ### Recursos Radius con OpenVPN
