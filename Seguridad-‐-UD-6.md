@@ -14,7 +14,35 @@ Fue desarrollado originalmente para proporcionar autenticación y autorización 
 
 RADIUS funciona en un modelo cliente/servidor en el que el cliente RADIUS es generalmente un servidor de acceso a la red, como un servidor VPN, un switch, un router o un punto de acceso inalámbrico, que se conecta al servidor RADIUS para autenticar y autorizar las solicitudes de los usuarios antes de concederles acceso a la red o servicio. El servidor RADIUS contiene o tiene acceso a una base de datos de usuarios con sus credenciales y políticas de acceso.
 
-RADIUS es ampliamente utilizado en empresas, proveedores de servicios de Internet (ISP), y organizaciones para gestionar el acceso a las redes y servicios de forma segura y eficiente. Su capacidad para centralizar la gestión de autenticación y autorización lo hace particularmente útil en entornos con numerosos puntos de acceso y una gran base de usuarios.  
+RADIUS es ampliamente utilizado en empresas, proveedores de servicios de Internet (ISP), y organizaciones para gestionar el acceso a las redes y servicios de forma segura y eficiente. Su capacidad para centralizar la gestión de autenticación y autorización lo hace particularmente útil en entornos con numerosos puntos de acceso y una gran base de usuarios. 
+
+### Instalación LAMP Stack
+
+#### Actualización del Sistema Operativo 
+
+Para empezar, hay que actualizar los paquetes del sistema a la última versión:
+
+``` console
+sudo apt update && sudo apt -y upgrade
+```
+
+Reiniciar el sistema tras una actualización:
+
+``` console
+[ -f /var/run/reboot-required ] && sudo reboot -f
+```
+
+#### Instalar Apache Web Server
+
+Instalar el servidor web Apache ejecutando:
+
+``` console
+sudo apt -y install apache2
+```
+
+
+
+
 
 ### Recursos Radius con OpenVPN
 
