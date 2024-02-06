@@ -162,10 +162,56 @@ mysql -u root -p radius < /etc/freeradius/3.0/mods-config/sql/main/mysql/schema.
 Cambiemos de nuevo a un usuario no-root ( estamos usando alumno así que usaremos ese usuario):  
 
 ``` console
-sudo su - alumno
+sudo mysql -u root -p -e "use radius;show tables;"
 ```
 
-Para comprobar las tablas que se acaban de crear en la base de datos radius, basta con ejecutar el siguiente comando e introducir la contraseña de root de MySQL/MariaDB:  
+Para comprobar las tablas que se acaban de crear en la base de datos radius, basta con ejecutar el siguiente comando e introducir la contraseña de root de MySQL/MariaDB: 
+
+``` console
+sudo su - alumno
+```
+ 
+
+``` console
++------------------+
+| Tables_in_radius |
++------------------+
+| nas              |
+| nasreload        |
+| radacct          |
+| radcheck         |
+| radgroupcheck    |
+| radgroupreply    |
+| radpostauth      |
+| radreply         |
+| radusergroup     |
++------------------+
+```
+
+Crear un enlace suave para el módulo sql en `/etc/freeradius/3.0/mods-enabled/`
+
+``` console
+sudo ln -s /etc/freeradius/3.0/mods-available/sql /etc/freeradius/3.0/mods-enabled/
+```
+
+A continuación, hay que configurar FreeRADIUS para que utilice SQL. Para ello abrir `/etc/freeradius/3.0/mods-enabled/sql` utilizando su editor de texto favorito, por lo que podemos editar algunos parámetros.  
+
+``` console
+sudo nano /etc/freeradius/3.0/mods-enabled/sql
+```
+
+A continuación, cambiar el conjunto de derechos de `/etc/freeradius/3.0/mods-enabled/sql`:
+``` console
+sudo chgrp -h freerad /etc/freeradius/3.0/mods-available/sql
+sudo chown -R freerad:freerad /etc/freeradius/3.0/mods-enabled/sql
+```
+
+Reiniciar el servicio FreeRADIUS:
+
+``` console
+sudo systemctl restart freeradius.service
+```
+
 
 ### Recursos Radius con OpenVPN
 
