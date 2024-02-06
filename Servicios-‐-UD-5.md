@@ -361,7 +361,7 @@ No pueden visualizar los correos entrantes en “Evolution”, solo pueden en �
 [https://www.postfix.org/DEBUG_README.html](https://www.postfix.org/DEBUG_README.html)
 
 
-Deberían estar en `/var/log/mail.log`. Sin embargo, parece que usted (o su proveedor) ha cambiado la configuración de su instalación syslog. Usar el syslogd simple en lugar de rsyslogd es muy posible, pero entonces puede esperar que las cosas funcionen diferente a sus expectativas.
+⚠️ Los logs de PostFix se encuentran en `/var/log/mail.log`.
 
 
 Más información ℹ️  sobre configurar PostFix
