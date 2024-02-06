@@ -128,6 +128,22 @@ sudo ufw allow to any port 1812 proto udp
 sudo ufw allow to any port 1813 proto udp
 ```
 
+#### Configurar RADIUS para utilizar MySQL/MariaDB
+
+Para empezar, acceder a la consola MySQL/MariaDB como root ejecutando el siguiente comando e introduciendo la contraseña en el prompt:
+
+``` console
+sudo mysql -u root -p
+```
+
+``` sql
+CREATE DATABASE radius;
+CREATE USER 'radius'@'localhost' IDENTIFIED by 'Somestrongpassword_321';
+GRANT ALL PRIVILEGES ON radius.* TO 'radius'@'localhost';
+FLUSH PRIVILEGES;
+quit;
+
+```
 
 ### Recursos Radius con OpenVPN
 
