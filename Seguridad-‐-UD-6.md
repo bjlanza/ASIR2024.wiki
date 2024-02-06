@@ -40,9 +40,23 @@ Instalar el servidor web Apache ejecutando:
 sudo apt -y install apache2
 ```
 
+Habilita Apache para que se inicie al arrancar:
 
+``` console
+sudo systemctl enable --now apache2
+```
 
+Incluir el perfil de aplicación de Apache en las normas de UFW:
 
+``` console
+sudo ufw allow WWW
+```
+
+> Nota al margen: Si eso no funciona, entonces el perfil del servidor web en UFW probablemente se llama de otra manera que `WWW`. También puede intentar `sudo ufw allow Apache` en su lugar.
+
+Compruebe el acceso a Apache visitando la IP o el nombre de host del servidor (`http://ip_address`)
+
+#### Instalar PHP y módulos PHP adicionales
 
 ### Recursos Radius con OpenVPN
 
