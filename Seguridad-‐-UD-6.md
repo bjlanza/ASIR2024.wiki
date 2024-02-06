@@ -58,6 +58,30 @@ Compruebe el acceso a Apache visitando la IP o el nombre de host del servidor (`
 
 #### Instalar PHP y módulos PHP adicionales
 
+``` console
+sudo apt -y install php libapache2-mod-php php-{gd,common,mail,mail-mime,mysql,pear,db,mbstring,xml,curl,zip}
+```
+
+Comprobar la versión de PHP:
+
+``` console
+php -v
+```
+
+#### Instalación de MariaDB
+
+``` console
+sudo apt update && sudo apt install mariadb-server
+sudo mysql_secure_installation
+```
+
+#### Instalación de FreeRADIUS
+
+``` console
+sudo apt update && sudo apt install mariadb-server
+sudo mysql_secure_installation
+```
+
 ### Recursos Radius con OpenVPN
 
 * [https://bytexd.com/freeradius-ubuntu/](https://bytexd.com/freeradius-ubuntu/)
