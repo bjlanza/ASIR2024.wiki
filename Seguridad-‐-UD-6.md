@@ -237,40 +237,38 @@ Cómo probar RADIUS utilizando NTRadPing
 
 ### OpenVPN
 
-#### Instalar OpenVPN cliente - (Opcional)
-
-``` console
-sudo modprobe tun
-```
-
-Primero, obtener el script y hacerlo ejecutable:  
-
-``` console
-curl -O https://raw.githubusercontent.com/angristan/openvpn-install/master/openvpn-install.sh
-chmod +x openvpn-install.sh
-
-```
-
-``` console
-sudo ./openvpn-install.sh
-```
-
 Para instalar Access Server, utiliza el repositorio oficial. Inicie sesión en su sistema Linux con privilegios de root, e introduzca estos comandos para añadir el repositorio e instalar el paquete 'openvpn-as'. El paquete cliente se instala automáticamente.
 
+Actualizamos los repositorios
+
 ``` console
-sudo apt update && apt -y install ca-certificates wget net-tools gnupg
+sudo apt update 
 ```
+
+Instalamos los paquetes que son necesarios `ca-certificates`, `wget`, `net-tools`, `gnupg`
+
+``` console
+sudo apt apt -y install ca-certificates wget net-tools gnupg
+```
+Descargamos los certificados del certificado de OpenVPN
 
 ``` console
 sudo wget https://as-repository.openvpn.net/as-repo-public.asc -qO /etc/apt/trusted.gpg.d/as-repository.asc
 ```
 
+Creamos el fichero donde crearemos el repositorio
 ``` console
-echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian jammy main" | sudo tee -a /etc/apt/sources.list.d/openvpn-as-repo.list
-
+sudo touch /etc/apt/sources.list.d/openvpn-as-repo.list
 ```
 
-Listar repositorios para comprobar que se añadio
+Modificamos el fichero para configurar el repositorio de donde descargaremos OpenVpn con las llaves anteriormente descargadas.  
+⚠️ Asegurarnos que el repositorio es el de Debian Bookwork, ya que el propio de Ubuntu ha dado bastantes problemas
+``` console
+echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian bookworm main" > /etc/apt/sources.list.d/openvpn-as-repo.list
+```
+
+
+Listar repositorios para comprobar que se ha añadido
 
 ``` console
 inxi -FxrRdupl
