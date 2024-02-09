@@ -67,7 +67,40 @@ Contratos
 * fecha_fin
 * salario
 
-#### SQL
+### Esquema Conceptual de la Base de Datos de Fútbol
+
+Equipos
+
+* Relacionado con Jugadores mediante id_equipo.
+* Relacionado con Partidos como id_equipo_local y id_equipo_visitante.
+* Relacionado con Contratos mediante id_equipo.
+
+Jugadores
+
+* Relacionado con Goles mediante id_jugador.
+* Relacionado con Tarjetas mediante id_jugador.
+* Relacionado con Cambios como id_jugador_sale y id_jugador_entra.
+* Relacionado con Contratos mediante id_jugador.
+
+Partidos
+
+* Relacionado con Goles mediante id_partido.
+* Relacionado con Tarjetas mediante id_partido.
+* Relacionado con Cambios mediante id_partido.
+
+Goles, Tarjetas, Cambios
+
+Estas tablas se relacionan con Jugadores y Partidos como se ha descrito anteriormente.
+
+Entrenadores
+
+* Relacionado con Contratos mediante id_entrenador.
+
+Contratos
+
+Esta tabla intermedia establece relaciones entre Jugadores, Equipos, y Entrenadores.
+
+### SQL
 
 ``` sql
 -- Creación de la base de datos
