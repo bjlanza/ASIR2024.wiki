@@ -35,3 +35,49 @@ Editamos el fichero de configuración de Bash
 ```console
 sudo gedit ~/.bashrc
 ``` 
+
+Añadimos la siguiente linea a `~/.bashrc` para configurar pdsh con ssh.  
+
+```console
+export PDSH_RCMD_TYPE=ssh
+``` 
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/4528b07f-c8bd-4f63-a5de-22c7c526d21c)
+
+
+Generamos un conjunto de claves para ssh. Pulsamos enter para generarlo con las opciones por defecto.
+
+```console
+sudo ssh-keygen -t rsa -P ""
+``` 
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/0c05d32b-0d99-49a5-bf74-102ff5f462fe)
+
+
+ℹ️ [Clouding.io - Generación de Claves ssh](https://help.clouding.io/hc/es/articles/4406705095954-Creaci%C3%B3n-de-llaves-con-ssh-keygen)
+
+Exportamos la clave recién generada al fichero `~/ssh/authorized_keys`
+
+Si su cuenta en el sistema remoto aún no contiene un archivo ~/.ssh/authorized_keys, cree uno; en la línea de comandos, introduzca los siguientes comandos:  
+
+```console
+mkdir -p ~/.ssh
+touch ~/.ssh/authorized_keys
+``` 
+
+En el sistema remoto, añadir el contenido de la clave pública (por ejemplo, ~/id_rsa.pub) a una nueva línea del archivo ~/.ssh/authorized_keys; en la consola de comandos, introducir:
+
+```console
+sudo cat ~root/.ssh/id_rsa.pub  >> ~/ssh/authorized_keys
+``` 
+
+Es recomendable comprobar el contenido de ~/.ssh/authorized_keys para asegurarse de que su clave pública se ha añadido correctamente; en la línea de comandos, introducir:  
+ 
+```console
+more ~/.ssh/authorized_keys
+``` 
+
+
+ℹ️ Más Información configuración de claves ssh 
+> * [https://www.ibm.com/docs/en/spectrum-archive-ee/1.3.0.0?topic=settings-configuring-key-based-login-openssh](https://www.ibm.com/docs/en/spectrum-archive-ee/1.3.0.0?topic=settings-configuring-key-based-login-openssh)
+> * [https://kb.iu.edu/d/aews](https://kb.iu.edu/d/aews)
