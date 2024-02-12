@@ -77,7 +77,21 @@ Es recomendable comprobar el contenido de ~/.ssh/authorized_keys para asegurarse
 more ~/.ssh/authorized_keys
 ``` 
 
+Nos conectamos a localhost para verificar el correcto funcionamiento de localhost
+
+```console
+ssh localhost
+``` 
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/d957120c-f4a6-4d7a-b354-6bb619a1fedb)
+
 
 ℹ️ Más Información configuración de claves ssh 
 > * [https://www.ibm.com/docs/en/spectrum-archive-ee/1.3.0.0?topic=settings-configuring-key-based-login-openssh](https://www.ibm.com/docs/en/spectrum-archive-ee/1.3.0.0?topic=settings-configuring-key-based-login-openssh)
 > * [https://kb.iu.edu/d/aews](https://kb.iu.edu/d/aews)
+
+### Instalación de OpenJDK 8
+
+```console
+sudo apt install openjdk-8-jdk
+``` 
