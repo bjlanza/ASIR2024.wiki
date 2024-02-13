@@ -61,6 +61,20 @@ En este ejemplo, las dos operaciones de actualización (`UPDATE`) se ejecutan co
 
 Este mecanismo es especialmente útil para mantener la atomicidad de las operaciones, garantizando que todas las sentencias dentro del bloque se ejecuten como parte de una sola transacción. Esto es crucial en aplicaciones de bases de datos donde la consistencia de los datos es primordial.  
 
+## DECLARE
+
+El uso de `DECLARE` en el contexto de un trigger en MySQL sirve para definir variables locales dentro del bloque de código del trigger. Estas variables proporcionan una manera de almacenar temporalmente datos que se pueden utilizar en varias operaciones a lo largo del trigger. Aquí hay algunas razones clave para usar DECLARE en el ejemplo proporcionado:  
+
+* * Almacenamiento Temporal: Permite almacenar valores que se obtienen mediante consultas o cálculos intermedios, como el identificador del equipo local o visitante, que luego se utilizan para aplicar la lógica correspondiente en otras partes del trigger.  
+
+* **Claridad y Mantenimiento**: Define claramente las variables que se usarán en el trigger, lo que ayuda a mantener el código organizado y más fácil de entender y mantener. Al declarar variables, se especifica su tipo de datos, lo que también contribuye a evitar errores en tiempo de ejecución por manipulaciones de datos incompatibles.  
+
+* **Control de Flujo**: Las variables permiten implementar lógica condicional compleja dentro del trigger, basada en los valores que estas variables almacenan. Esto es crucial para realizar diferentes acciones basadas en condiciones específicas, como determinar si un gol fue marcado por el equipo local o visitante.  
+
+* **Reutilización de Datos**: En situaciones donde necesitas utilizar el mismo valor en múltiples puntos dentro del trigger, como el ID de un equipo o el resultado de una consulta, las variables eliminan la necesidad de realizar la misma consulta múltiples veces. Esto puede mejorar la eficiencia de ejecución del trigger.  
+
+⚠️ Todos los DECLARE deben estar en la parte superior.  
+
 ## Ejercicios
 ### Ejercicio 2
 
