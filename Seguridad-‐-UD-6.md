@@ -188,7 +188,7 @@ sudo su - alumno
 +------------------+
 ```
 
-Crear un enlace suave para el módulo sql en `/etc/freeradius/3.0/mods-enabled/`
+Crear un enlace blando para el módulo sql en `/etc/freeradius/3.0/mods-enabled/`
 
 ``` console
 sudo ln -s /etc/freeradius/3.0/mods-available/sql /etc/freeradius/3.0/mods-enabled/
