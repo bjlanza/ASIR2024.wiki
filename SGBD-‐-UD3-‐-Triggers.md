@@ -75,6 +75,8 @@ El uso de `DECLARE` en el contexto de un trigger en MySQL sirve para definir var
 
 ⚠️ Todos los DECLARE deben estar en la parte superior.  
 
+ℹ️ [https://bbdd.abrilcode.com/doku.php?id=bloque4%3Aprogramacion](https://bbdd.abrilcode.com/doku.php?id=bloque4%3Aprogramacion)
+
 ## Ejercicios
 ### Ejercicio 2
 
