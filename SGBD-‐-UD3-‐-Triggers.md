@@ -65,7 +65,7 @@ Este mecanismo es especialmente útil para mantener la atomicidad de las operaci
 
 El uso de `DECLARE` en el contexto de un trigger en MySQL sirve para definir variables locales dentro del bloque de código del trigger. Estas variables proporcionan una manera de almacenar temporalmente datos que se pueden utilizar en varias operaciones a lo largo del trigger. Aquí hay algunas razones clave para usar DECLARE en el ejemplo proporcionado:  
 
-* * Almacenamiento Temporal: Permite almacenar valores que se obtienen mediante consultas o cálculos intermedios, como el identificador del equipo local o visitante, que luego se utilizan para aplicar la lógica correspondiente en otras partes del trigger.  
+* Almacenamiento Temporal: Permite almacenar valores que se obtienen mediante consultas o cálculos intermedios, como el identificador del equipo local o visitante, que luego se utilizan para aplicar la lógica correspondiente en otras partes del trigger.  
 
 * **Claridad y Mantenimiento**: Define claramente las variables que se usarán en el trigger, lo que ayuda a mantener el código organizado y más fácil de entender y mantener. Al declarar variables, se especifica su tipo de datos, lo que también contribuye a evitar errores en tiempo de ejecución por manipulaciones de datos incompatibles.  
 
