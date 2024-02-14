@@ -1,11 +1,11 @@
 # Tema 5
 
-⚠️ IMPORTANTE - Los diferentes protocolos de correo utilizan diferentes puertos para transmitir e intercambiar la información, por lo que debemos de asegurarnos que dichos puertos permiten la comunicación, entre los puertos estan 80,443,587,465,143,993.
+⚠️ IMPORTANTE - Los diferentes protocolos de correo utilizan diferentes puertos para transmitir e intercambiar la información, por lo que debemos de asegurarnos que dichos puertos permiten la comunicación, entre los puertos están 25,80,443,587,465,143,993.
 
-Si usaramos como firewall en linux ufw, el siguiente comando estable que 
+Si usamos como firewall `ufw` en linux , ejecutamos el siguiente comando
 
 ``` console
-sudo ufw allow 80,443,587,465,143,993/tcp
+sudo ufw allow 25,80,443,587,465,143,993/tcp
 ```
 
 
