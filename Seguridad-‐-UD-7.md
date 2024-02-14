@@ -9,9 +9,21 @@ para realizar la instalación y configuración de un sistema tolerante a fallos 
 servidores web utilizando HAPROXY mediante balanceo de carga. Realiza las comprobaciones necesarias
 para comprobar que el sistema funciona correctamente.  
 
--Creamos un host y un alias en el DNS
+Creamos un host y un alias en el DNS para el haproxy
 
 ![image](https://github.com/bjlanza/ASIR2024/assets/4384524/47c96b8a-4ee4-4aed-97c9-a232d508a311)
+
+Comprobar que nos resuelva correctamente
+
+```console
+sudo nslookup haproxy.bjlanza.salesianas.org
+``` 
+
+### Instalación de Haproxy en Linux
+
+```console
+sudo apt install haproxy
+``` 
 
 
 ## Ejercicio 5
