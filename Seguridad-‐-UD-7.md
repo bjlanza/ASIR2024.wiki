@@ -1,5 +1,19 @@
 # UD 7 Alta disponibilidad
 
+## Ejercicio 1
+
+### Enunciado
+
+Ejercicio propuesto 1 (1 punto): Realiza un manual incluyendo capturas de pantalla de los pasos a seguir
+para realizar la instalación y configuración de un sistema tolerante a fallos Activo/Activo para una granja de
+servidores web utilizando HAPROXY mediante balanceo de carga. Realiza las comprobaciones necesarias
+para comprobar que el sistema funciona correctamente.  
+
+-Creamos un host y un alias en el DNS
+
+![image](https://github.com/bjlanza/ASIR2024/assets/4384524/47c96b8a-4ee4-4aed-97c9-a232d508a311)
+
+
 ## Ejercicio 5
 
 ### Enunciado
