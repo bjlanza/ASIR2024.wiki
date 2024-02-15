@@ -28,3 +28,23 @@
 </body>
 </html>
 ```
+
+## Boton misma linea
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Radio</title>
+</head>
+<body>
+    
+    <form action="nada.php" method="post">
+        <input class="radio" type="radio" name="Genero" checked="">Varón. 
+        <input class="radio" type="radio" name="Genero"> Mujer
+    </form>
+</body>
+</html>
+```
